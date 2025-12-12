@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>J.A. Surya | Data Analyst & ML Enthusiast</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0f172a;
+      --card: #020617;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 40%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Layout */
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.95), transparent);
+      border-bottom: 1px solid rgba(31, 41, 55, 0.8);
+    }
+
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #bbf7d0 0, #22c55e 40%, #15803d 70%, #052e16 100%);
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.6);
+    }
+
+    .nav-name {
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      font-size: 15px;
+      color: #e5e7eb;
+    }
+
+    .nav-tag {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(to right, #22c55e, #67e8f9);
+      border-radius: 999px;
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 28px;
+      padding: 32px 0 12px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      header {
+        position: static;
+      }
+      .nav {
+        padding-inline: 0;
+      }
+      .page {
+        padding-inline: 16px;
+      }
+    }
+
+    .hero-main {
+      padding-right: 8px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.8);
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(to right, #22c55e, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 18px;
+    }
+
+    .hero-sub strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      font-size: 11px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      font-size: 13px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, background 0.12s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #38bdf8);
+      color: #020617;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.45);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(34, 197, 94, 0.58);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      border-color: rgba(55, 65, 81, 0.9);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+    }
+
+    .btn-icon {
+      font-size: 14px;
+    }
+
+    .hero-side {
+      align-self: center;
+    }
+
+    .side-card {
+      background: radial-gradient(circle at top left, #0f172a 0, #020617 52%, #000 100%);
+      border-radius: 24px;
+      padding: 18px 16px 18px;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .side-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(34, 197, 94, 0.26), transparent 60%),
+        radial-gradient(circle at 100% 0, rgba(56, 189, 248, 0.24), transparent 70%);
+      opacity: 0.8;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .side-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .side-chip-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .side-chip {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .side-heading {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .side-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge-soft {
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .side-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+
+    section {
+      margin-top: 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .section-title span {
+      color: var(--accent);
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .section-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .section-grid--two {
+        grid-template-columns: 1.5fr 2fr;
+        gap: 18px;
+      }
+    }
+
+    /* Cards */
+
+    .card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      padding: 14px 14px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.85);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .card-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .card-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      color: var(--muted);
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card-list {
+      margin-top: 6px;
+      padding-left: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card-list li + li {
+      margin-top: 4px;
+    }
+
+    /* Skills */
+
+    .skill-groups {
+      display: grid;
+      gap: 10px;
+    }
+
+    @media (min-width: 800px) {
+      .skill-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .skill-group-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-chip {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--text);
+    }
+
+    /* Timeline */
+
+    .timeline {
+      border-left: 1px solid rgba(55, 65, 81, 0.9);
+      padding-left: 14px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 3px;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 2px solid #22c55e;
+      background: #020617;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    .timeline-degree {
+      font-size: 13px;
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .timeline-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Certifications */
+
+    .cert-grid {
+      display: grid;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 700px) {
+      .cert-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Footer / Contact */
+
+    .contact-card {
+      display: grid;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 750px) {
+      .contact-card {
+        grid-template-columns: 1.5fr 2fr;
+        align-items: center;
+      }
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .contact-link {
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      font-size: 12px;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="logo-dot"></div>
+        <div>
+          <div class="nav-name">J.A. Surya</div>
+          <div class="nav-tag">Data Analyst · AI & ML</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#certs">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <!-- Hero -->
+    <section class="hero" id="about">
+      <div class="hero-main">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          AVAILABLE FOR INTERNSHIPS & PROJECTS
+        </div>
+        <h1 class="hero-title">
+          Data Analyst & <span>Machine Learning Enthusiast</span>
+        </h1>
+        <p class="hero-sub">
+          Detail-oriented data analyst skilled in
+          <strong>data analysis, visualization, and statistical modeling</strong>,
+          with experience transforming complex datasets into actionable insights
+          for technology and finance use cases.
+        </p>
+
+        <div class="hero-meta">
+          <span>Tadepalligudem, India</span>
+          <span>·</span>
+          <span>B.Tech in Computer Science & Design (CSD)</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#experience" class="btn btn-primary">
+            View Experience
+            <span class="btn-icon">↗</span>
+          </a>
+          <a href="#contact" class="btn btn-ghost">
+            Contact Me
+          </a>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            Focus: Analytics · Dashboards · ML
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="side-card">
+          <div class="side-card-inner">
+            <div class="side-chip-row">
+              <div class="side-chip">Current</div>
+              <div class="side-chip">Open to Work</div>
+            </div>
+            <div class="side-heading">Profile Snapshot</div>
+            <div class="side-badge-row">
+              <span class="badge-soft">Data Analysis & Visualization</span>
+              <span class="badge-soft">Python · Pandas · NumPy</span>
+              <span class="badge-soft">Excel · Google Sheets</span>
+              <span class="badge-soft">AI & ML Intern</span>
+              <span class="badge-soft">Android Dev Intern</span>
+            </div>
+            <p style="font-size: 12px; color: var(--muted); margin-bottom: 4px;">
+              Experienced in building interactive dashboards, performing
+              statistical analysis, and supporting business decisions through
+              data-driven insights.
+            </p>
+            <div class="side-footer">
+              <span>Actively learning Data Science & ML</span>
+              <span>English · Telugu · Hindi</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-header">
+        <h2 class="section-title"><span>//</span> Skills</h2>
+        <p class="section-subtitle">Core technical strengths and toolset</p>
+      </div>
+
+      <div class="card">
+        <div class="skill-groups">
+          <div>
+            <div class="skill-group-title">Data Analysis & Visualization</div>
+            <div class="skill-chips">
+              <span class="skill-chip">Excel (Pivot Tables)</span>
+              <span class="skill-chip">Excel (Advanced Functions)</span>
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">Pandas</span>
+              <span class="skill-chip">NumPy</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="skill-group-title">Analytical Techniques</div>
+            <div class="skill-chips">
+              <span class="skill-chip">Data Cleaning</span>
+              <span class="skill-chip">Data Modeling</span>
+              <span class="skill-chip">Statistical Analysis</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="skill-group-title">Tools & Technologies</div>
+            <div class="skill-chips">
+              <span class="skill-chip">Microsoft Excel</span>
+              <span class="skill-chip">Google Sheets</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="skill-group-title">Programming</div>
+            <div class="skill-chips">
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">C</span>
+              <span class="skill-chip">HTML</span>
+              <span class="skill-chip">CSS</span>
+              <span class="skill-chip">JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="section-header">
+        <h2 class="section-title"><span>//</span> Experience</h2>
+        <p class="section-subtitle">Internships and practical exposure</p>
+      </div>
+
+      <div class="section-grid">
+        <!-- AI & ML Intern -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">AI & ML Intern</h3>
+              <div class="card-meta">Virtual Internship · Jan 2024 – Mar 2024</div>
+            </div>
+            <div class="card-meta">AI · ML · Python</div>
+          </div>
+          <div class="card-tag-row">
+            <span class="tag">Supervised & Unsupervised Learning</span>
+            <span class="tag">Linear Regression · Decision Trees</span>
+            <span class="tag">Neural Networks</span>
+            <span class="tag">Model Evaluation</span>
+          </div>
+          <div class="card-body">
+            <ul class="card-list">
+              <li>Gained hands-on experience with core AI and ML concepts, including supervised and unsupervised learning workflows.</li>
+              <li>Worked with algorithms such as linear regression, decision trees, and neural networks to solve structured problems.</li>
+              <li>Explored data preprocessing, feature engineering, and model evaluation metrics to improve model performance.</li>
+              <li>Developed machine learning models using tools like Python, scikit-learn, and TensorFlow (confirm or adjust as needed).</li>
+              <li>Conducted statistical analysis to identify key trends and support strategic business initiatives.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Android Developer Intern (data-focused parts) -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Android Developer Intern</h3>
+              <div class="card-meta">Virtual Internship · Apr 2024 – Jun 2024</div>
+            </div>
+            <div class="card-meta">Android · SQL · Reporting</div>
+          </div>
+          <div class="card-tag-row">
+            <span class="tag">SQL</span>
+            <span class="tag">Data Extraction</span>
+            <span class="tag">Reporting</span>
+            <span class="tag">Data Quality</span>
+          </div>
+          <div class="card-body">
+            <ul class="card-list">
+              <li>Assisted in data extraction and transformation using SQL to support monthly business reviews.</li>
+              <li>Created visual reports and presentations that improved stakeholder understanding of performance metrics.</li>
+              <li>Identified data quality issues and contributed to solutions that reduced errors (replace X% with your actual figure).</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="section-header">
+        <h2 class="section-title"><span>//</span> Education</h2>
+        <p class="section-subtitle">Academic background</p>
+      </div>
+
+      <div class="card timeline">
+        <div class="timeline-item">
+          <div class="timeline-degree">
+            B.Tech in Computer Science & Design (CSD) · GPA 6.69
+          </div>
+          <div class="timeline-meta">
+            Sasi Institute of Technology and Engineering · Sep 2022 – Present · Tadepalligudem, India
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-degree">
+            Intermediate in MPC · GPA 7.7
+          </div>
+          <div class="timeline-meta">
+            Tirumala Junior College · Jan 2020 – May 2022 · Rajahmundry, India
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-degree">
+            SSC · GPA 9.6
+          </div>
+          <div class="timeline-meta">
+            Bhashyam English Medium School · Jun 2019 – Apr 2020 · Tanuku, India
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certs">
+      <div class="section-header">
+        <h2 class="section-title"><span>//</span> Certifications</h2>
+        <p class="section-subtitle">Structured learning & credentials</p>
+      </div>
+
+      <div class="card">
+        <div class="cert-grid">
+          <div>Getting Started With Data · IBM</div>
+          <div>Intro to Data · IBM</div>
+          <div>Intro to Data Science · Infosys Springboard</div>
+          <div>Express JS · Infosys Springboard</div>
+          <div>MongoDB · Infosys Springboard</div>
+          <div>Java · Infosys Springboard</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages & Contact -->
+    <section id="contact">
+      <div class="section-header">
+        <h2 class="section-title"><span>//</span> Contact</h2>
+        <p class="section-subtitle">Let’s connect and collaborate</p>
+      </div>
+
+      <div class="card contact-card">
+        <div>
+          <p>
+            Open to opportunities in data analysis, business intelligence,
+            and entry-level data science or ML roles. Feel free to reach out
+            for internships, freelance projects, or collaborations.
+          </p>
+          <div style="margin-top: 10px; font-size: 12px; color: var(--muted);">
+            Languages: English · Telugu · Hindi
+          </div>
+        </div>
+
+        <div>
+          <div class="contact-row">
+            <!-- Replace with your real links -->
+            <a href="mailto:arvindjana05@gmail.com" class="contact-link">
+              <span>📧</span> arvindjana05@gmail.com
+            </a>
+            <a href="#" class="contact-link">
+              <span>💼</span> LinkedIn Profile
+            </a>
+            <a href="#" class="contact-link">
+              <span>🐙</span> GitHub
+            </a>
+          </div>
+          <div style="margin-top: 8px; font-size: 11px; color: var(--muted);">
+            Phone: 93981 26229 (share only if you’re comfortable including it on your site).
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        Designed from resume details · ©
+        <span id="year"></span> J.A. Surya
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
